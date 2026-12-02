@@ -172,26 +172,127 @@ a {
   border-color: var(--amber-soft);
 }
 
+/* ==========================================================================
+   Immersive First-Person Cornfield Corridor (Bokeh Leaves + Distant Figure)
+   ========================================================================== */
+.main-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+.corridor-scene-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #070504;
+}
+
+.corridor-base {
+  position: absolute;
+  inset: -3%;
+  background-image: url('assets/corridor-bg.jpg');
+  background-size: cover;
+  background-position: 50% 42%;
+  filter: saturate(1.08) contrast(1.06);
+  animation: corridorCameraBreath 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .corridor-base {
+    /* Shift slightly right so the shadowy figure stands clearly in the open corridor between Hero text and Book */
+    background-position: 56% 46%;
+  }
+}
+
+/* Softly blurred foreground corn-leaf bokeh layers on both sides swaying in the night breeze */
+.corridor-bokeh-leaves {
+  position: absolute;
+  top: -6%;
+  bottom: -6%;
+  width: 34%;
+  background-image: url('assets/corridor-bg.jpg');
+  background-size: 320% 112%;
+  filter: blur(5.5px) brightness(0.75);
+  opacity: 0.72;
+  will-change: transform;
+}
+
+.corridor-bokeh-left {
+  left: -4%;
+  background-position: 2% 50%;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+  transform-origin: 0% 100%;
+  animation: bokehWindLeft 7.6s ease-in-out infinite;
+}
+
+.corridor-bokeh-right {
+  right: -4%;
+  background-position: 98% 50%;
+  -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(270deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0) 100%);
+  transform-origin: 100% 100%;
+  animation: bokehWindRight 9.2s ease-in-out infinite;
+}
+
+.corridor-global-dim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 55% 44%, rgba(10, 8, 6, 0.05) 0%, rgba(7, 5, 4, 0.52) 100%);
+}
+
+@keyframes corridorCameraBreath {
+  0%, 100% { transform: scale(1.01); }
+  50% { transform: scale(1.045) translateY(-4px); }
+}
+
+@keyframes bokehWindLeft {
+  0%, 100% { transform: rotate(0deg) skewX(0deg) translateX(0); }
+  42% { transform: rotate(1.8deg) skewX(2.2deg) translateX(9px); }
+  76% { transform: rotate(-0.7deg) skewX(-0.8deg) translateX(-3px); }
+}
+
+@keyframes bokehWindRight {
+  0%, 100% { transform: rotate(0deg) skewX(0deg) translateX(0); }
+  48% { transform: rotate(-2deg) skewX(-2.4deg) translateX(-10px); }
+  80% { transform: rotate(0.8deg) skewX(0.9deg) translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corridor-base,
+  .corridor-bokeh-leaves {
+    animation: none !important;
+  }
+}
+
 /* Hero Section */
 .hero-section {
   position: relative;
-  padding: 3.5rem 0 6.5rem 0;
+  padding: 3.5rem 0 5.5rem 0;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 72% 42%, rgba(200, 138, 59, 0.18) 0%, rgba(92, 54, 18, 0.08) 38%, rgba(10, 8, 6, 0.98) 74%),
-    linear-gradient(180deg, #140E09 0%, #0A0806 100%);
+  background: transparent;
 }
 
-.hero-backdrop {
+.hero-corridor-scrim {
   position: absolute;
   inset: 0;
-  background-image: url('assets/cover.jpg');
-  background-size: cover;
-  background-position: center 35%;
-  opacity: 0.11;
-  filter: blur(26px) saturate(1.15);
-  transform: scale(1.08);
   pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 6, 4, 0.72) 0%, rgba(8, 6, 4, 0.36) 48%, rgba(8, 6, 4, 0.86) 100%);
+}
+
+@media (min-width: 768px) {
+  .hero-corridor-scrim {
+    /* Keeps left copy 100% readable while leaving the center-right corridor & shadowy man clearly exposed! */
+    background:
+      linear-gradient(90deg, rgba(7, 5, 4, 0.88) 0%, rgba(7, 5, 4, 0.68) 34%, rgba(7, 5, 4, 0.06) 56%, rgba(7, 5, 4, 0.28) 76%, rgba(7, 5, 4, 0.76) 100%),
+      linear-gradient(180deg, rgba(7, 5, 4, 0.45) 0%, rgba(7, 5, 4, 0.05) 55%, rgba(8, 6, 4, 0.88) 100%);
+  }
 }
 
 .hero-grid {
@@ -350,198 +451,12 @@ a {
   box-shadow: 2px 0 6px rgba(0, 0, 0, 0.6);
 }
 
-/* Nocturnal Swaying Corn-Leaf Shadows (Viewport Framing + Projected Shadows + Horizon) */
-.corn-ambient-shadows {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 3;
-  overflow: hidden;
-}
-
-.corn-edge {
-  position: absolute;
-  top: 60px;
-  bottom: 0;
-  width: 46px;
-  height: calc(100% - 60px);
-  opacity: 0.45;
-  filter: blur(1.4px);
-}
-
-@media (min-width: 768px) {
-  .corn-edge {
-    width: 115px;
-    opacity: 0.68;
-    filter: blur(1.8px);
-  }
-}
-
-@media (min-width: 1200px) {
-  .corn-edge {
-    width: 165px;
-    opacity: 0.82;
-    filter: blur(2px);
-  }
-}
-
-.corn-edge-left {
-  left: -8px;
-}
-
-.corn-edge-right {
-  right: -8px;
-}
-
-.stalk-group {
-  transform-box: view-box;
-  will-change: transform;
-}
-
-.sway-slow {
-  transform-origin: 15% 100%;
-  animation: windSwayLeftA 8.6s ease-in-out infinite;
-}
-
-.sway-fast {
-  transform-origin: 5% 100%;
-  animation: windSwayLeftB 6.2s ease-in-out infinite;
-}
-
-.sway-med {
-  transform-origin: 85% 100%;
-  animation: windSwayRightA 9.4s ease-in-out infinite;
-}
-
-.sway-reverse {
-  transform-origin: 95% 100%;
-  animation: windSwayRightB 7.1s ease-in-out infinite;
-}
-
-.hero-leaf-shadows {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0.52;
-  filter: blur(9px);
-}
-
-.hero-leaf-shadows svg {
-  width: 104%;
-  height: 100%;
-  margin-left: -2%;
-}
-
-.cast-shadow-cluster {
-  transform-origin: 50% 0%;
-  animation: castShadowBreeze 10.5s ease-in-out infinite;
-  will-change: transform;
-}
-
-.cornfield-horizon {
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: -2px;
-  height: 78px;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .cornfield-horizon {
-    height: 98px;
-  }
-}
-
-.horizon-layer {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  transform-origin: 50% 100%;
-  will-change: transform;
-}
-
-.horizon-back {
-  height: 100%;
-  opacity: 0.78;
-  animation: horizonWindBack 9.2s ease-in-out infinite;
-}
-
-.horizon-mid {
-  height: 88%;
-  opacity: 0.92;
-  animation: horizonWindMid 6.8s ease-in-out infinite;
-}
-
-.horizon-front {
-  height: 74%;
-  animation: horizonWindFront 5.4s ease-in-out infinite;
-}
-
-@keyframes windSwayLeftA {
-  0%, 100% { transform: rotate(0deg) skewX(0deg); }
-  35% { transform: rotate(2.8deg) skewX(2.2deg) translateX(4px); }
-  70% { transform: rotate(-1.1deg) skewX(-0.8deg); }
-}
-
-@keyframes windSwayLeftB {
-  0%, 100% { transform: rotate(-0.6deg) skewX(0deg); }
-  45% { transform: rotate(3.8deg) skewX(3deg) translateX(6px); }
-  80% { transform: rotate(0.8deg) skewX(0.6deg); }
-}
-
-@keyframes windSwayRightA {
-  0%, 100% { transform: rotate(0deg) skewX(0deg); }
-  40% { transform: rotate(-3deg) skewX(-2.4deg) translateX(-5px); }
-  75% { transform: rotate(1.2deg) skewX(0.9deg); }
-}
-
-@keyframes windSwayRightB {
-  0%, 100% { transform: rotate(0.5deg) skewX(0deg); }
-  50% { transform: rotate(-3.9deg) skewX(-3.1deg) translateX(-7px); }
-  85% { transform: rotate(-0.8deg) skewX(-0.5deg); }
-}
-
-@keyframes castShadowBreeze {
-  0%, 100% { transform: translateX(0) rotate(0deg) scaleY(1); }
-  45% { transform: translateX(14px) rotate(1.1deg) scaleY(1.03); }
-  78% { transform: translateX(-8px) rotate(-0.6deg) scaleY(0.98); }
-}
-
-@keyframes horizonWindBack {
-  0%, 100% { transform: skewX(0deg) scaleX(1.03); }
-  50% { transform: skewX(-2.6deg) translateX(8px) scaleX(1.03); }
-}
-
-@keyframes horizonWindMid {
-  0%, 100% { transform: skewX(0.8deg) scaleX(1.03); }
-  45% { transform: skewX(-3.4deg) translateX(11px) scaleX(1.03); }
-}
-
-@keyframes horizonWindFront {
-  0%, 100% { transform: skewX(-0.5deg) scaleX(1.03); }
-  55% { transform: skewX(2.4deg) translateX(-6px) scaleX(1.03); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stalk-group,
-  .cast-shadow-cluster,
-  .horizon-layer {
-    animation: none !important;
-  }
-}
-
 /* Epigraph Strip */
 .epigraph-strip {
   padding: 2.2rem 0;
-  background-color: var(--bg-deep);
+  background-color: rgba(8, 6, 4, 0.78);
+  backdrop-filter: blur(2px);
+  border-top: 1px solid rgba(92, 67, 34, 0.28);
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -558,7 +473,7 @@ a {
 /* Premise Pillars */
 .premise-section {
   padding: 4.5rem 0;
-  background-color: var(--bg-deep);
+  background-color: rgba(10, 8, 6, 0.76);
 }
 
 .section-heading, .reader-intro {
@@ -599,7 +514,8 @@ a {
 
 .pillar-card {
   min-width: 0;
-  background-color: var(--bg-surface);
+  background-color: rgba(19, 15, 11, 0.88);
+  backdrop-filter: blur(4px);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 2rem 1.6rem;
@@ -634,7 +550,7 @@ a {
 /* Interactive Excerpt Reader */
 .reader-section {
   padding: 4.5rem 0 5rem 0;
-  background: linear-gradient(180deg, #0E0B08 0%, #140F0A 50%, #0A0806 100%);
+  background: linear-gradient(180deg, rgba(12, 9, 6, 0.72) 0%, rgba(16, 11, 7, 0.78) 50%, rgba(10, 8, 6, 0.84) 100%);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -933,7 +849,7 @@ a {
 /* Author & Technical Specs */
 .author-section {
   padding: 4.5rem 0;
-  background-color: var(--bg-deep);
+  background-color: rgba(10, 8, 6, 0.82);
 }
 
 .author-grid {
@@ -1018,8 +934,10 @@ a {
 
 /* Footer */
 .site-footer {
+  position: relative;
+  z-index: 2;
   padding: 2.5rem 0 6.5rem 0;
-  background-color: #070504;
+  background-color: rgba(7, 5, 4, 0.94);
   border-top: 1px solid var(--border-subtle);
   text-align: center;
 }
