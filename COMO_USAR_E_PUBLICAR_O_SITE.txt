@@ -1,0 +1,26 @@
+PASTA 04 — LANDING PAGE OFICIAL DO LIVRO Y.A.M.A. (LIVRO I)
+===========================================================
+
+Arquivos do site:
+- index.html        (Pagina principal com o trecho completo do Casarao ate o Porao)
+- styles.css        (Visual tematico escuro/ambar inspirado na capa + modo Papel Creme)
+- script.js         (Controles do leitor interativo e link unico da Amazon)
+- assets/cover.jpg  (Capa oficial em alta resolucao)
+
+COMO VER NO SEU COMPUTADOR:
+- Basta dar dois cliques no arquivo "index.html" para abrir em qualquer navegador!
+
+COMO ATUALIZAR SEU LINK DIRETO DA AMAZON QUANDO SAIR DA ANALISE:
+1. Abra o arquivo "script.js" no Bloco de Notas.
+2. Logo na linha 6, troque o link em:
+   const AMAZON_BOOK_URL = "https://www.amazon.com.br/dp/SEU_CODIGO_AQUI";
+3. Salve! Todos os botoes de compra do site ja mudam automaticamente de uma so vez.
+   (Enquanto voce nao trocar, ele ja leva automaticamente para a busca exata de
+   "Y.A.M.A. Luis F. B. Graminho" na Amazon.com.br!).
+
+COMO COLOCAR NO AR DE GRACA NA INTERNET (EM 1 MINUTO):
+- Opcao mais rapida (Netlify Drop): acesse https://app.netlify.com/drop e arraste
+  a pasta "04_Landing_Page_Site" inteira para a tela — ele gera um link publico
+  gratuito na hora para voce divulgar no Instagram, WhatsApp e anuncios!
+- Tambem funciona direto na Vercel, Cloudflare Pages, GitHub Pages ou qualquer
+  hospedagem comum (Hostinger, HostGator, Locaweb).
