@@ -194,18 +194,18 @@ a {
 .corridor-base {
   position: absolute;
   inset: -3%;
-  background-image: url('assets/corridor-bg.jpg');
+  background-image: url('assets/corridor-bg.jpg?v=2');
   background-size: cover;
-  background-position: 50% 42%;
-  filter: saturate(1.08) contrast(1.06);
+  background-position: 50% 46%;
+  filter: saturate(1.04) contrast(1.04);
   animation: corridorCameraBreath 18s ease-in-out infinite;
   will-change: transform;
 }
 
 @media (min-width: 768px) {
   .corridor-base {
-    /* Shift slightly right so the shadowy figure stands clearly in the open corridor between Hero text and Book */
-    background-position: 56% 46%;
+    /* Shift slightly right so the backlit man & root shadow stand right in the open gap between Hero text and Book */
+    background-position: 55% 48%;
   }
 }
 
@@ -214,11 +214,11 @@ a {
   position: absolute;
   top: -6%;
   bottom: -6%;
-  width: 34%;
-  background-image: url('assets/corridor-bg.jpg');
-  background-size: 320% 112%;
-  filter: blur(5.5px) brightness(0.75);
-  opacity: 0.72;
+  width: 32%;
+  background-image: url('assets/corridor-bg.jpg?v=2');
+  background-size: 310% 112%;
+  filter: blur(4px) brightness(0.82);
+  opacity: 0.78;
   will-change: transform;
 }
 
