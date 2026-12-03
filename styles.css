@@ -861,8 +861,12 @@ a {
 
 @media (min-width: 860px) {
   .author-grid {
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.25fr 0.75fr;
     gap: 3.5rem;
+  }
+  .specs-box {
+    position: sticky;
+    top: 5.5rem;
   }
 }
 
@@ -875,10 +879,18 @@ a {
 }
 
 .author-bio-box p {
-  margin: 0 0 1rem 0;
+  margin: 0 0 1.05rem 0;
   color: #CFC3B3;
   font-size: 1rem;
-  line-height: 1.72;
+  line-height: 1.74;
+}
+
+.author-bio-box p.author-signoff {
+  margin: 1.35rem 0 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--amber-soft);
 }
 
 .specs-box {
