@@ -3,7 +3,7 @@
 // Assim que o link direto do seu livro estiver no ar (ex: https://www.amazon.com.br/dp/B0...),
 // basta colar abaixo entre aspas para atualizar todos os botoes do site de uma vez!
 // ============================================================================
-const AMAZON_BOOK_URL = "https://www.amazon.com.br/s?k=Y.A.M.A.+Luis+F.+B.+Graminho";
+const AMAZON_BOOK_URL = "https://www.amazon.com.br/dp/B0HTKDZ6QW";
 
 document.addEventListener("DOMContentLoaded", () => {
   // Apply configured Amazon link to all CTAs
